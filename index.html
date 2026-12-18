@@ -168,7 +168,20 @@
   const meryemVedaSes = new Audio();
   meryemVedaSes.controls = true;
   meryemVedaSes.id = "meryem-veda";
-  document.addEventListener("click", () => document.getElementById("ses-alani")?.appendChild(meryemVedaSes));
+  const sonBolum = document.getElementById("son");
+
+const gozlemci = new MutationObserver(function () {
+  const sesAlani = document.getElementById("ses-alani");
+
+  if (sesAlani && !sesAlani.contains(meryemVedaSes)) {
+    sesAlani.appendChild(meryemVedaSes);
+  }
+});
+
+gozlemci.observe(sonBolum, {
+  childList: true,
+  subtree: true
+});
 meryemVedaSes.src = "https://raw.githubusercontent.com/semaserdar16091982-max/meryem-ses/main/Meryem_Veda_Kucultulmus-1.mp3";
 </script>
 

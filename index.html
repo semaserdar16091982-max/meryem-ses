@@ -1,0 +1,174 @@
+
+<div class="sayfa">
+  <h1>🔎 Hakikatin İzinde</h1>
+  <h3>✉️ Meryem'in Araştırma Postası</h3>
+
+  <section id="ilk">
+    <p>Sevgili Araştırma Ekibi!</p>
+    <p>Altı dosyayı tamamladınız mı? Posterinizin fotoğrafını seçin ve bana gönderin.</p>
+    <p><b>Alıcı:</b> Meryem</p>
+    <p><b>Konu:</b> Araştırmamız tamamlandı!</p>
+    <input type="file" id="foto" accept="image/*">
+    <p id="secildi"></p>
+    <button onclick="gonder()">Meryem'e Gönder ✉️</button>
+  </section>
+
+  <section id="posta" hidden>
+    <h2>📩 Meryem'den yeni mesaj!</h2>
+    <p>Araştırmanız bana ulaştı! Size son bir belge hazırladım.</p>
+    <button onclick="ac()">Son Belgeyi Aç</button>
+  </section>
+
+  <section id="belge" hidden>
+    <h2>📜 Meryem'in Son Belgesi</h2>
+    <p>Sevgili araştırma ekibim, altı dosyayı tamamladınız!</p>
+    <ol>
+      <li>Merhamet</li>
+      <li>Güvenilirlik</li>
+      <li>Tevazu</li>
+      <li>Adalet</li>
+      <li>Sabır</li>
+      <li>Affedicilik</li>
+    </ol>
+    <h3>Son sorum:</h3>
+    <p>Bir insanı gerçekten tanımak için tek bir olaya bakmak yeterli olabilir mi?</p>
+    <textarea id="cevap" placeholder="Cevabınızı yazın..."></textarea>
+    <button onclick="bitir()">Cevabımı Meryem'e Gönder</button>
+  </section>
+
+  <section id="son" hidden>
+    <h2>🌷 Meryem'den Son Mesaj</h2>
+    <p>Sevgili araştırma ekibim, düşüncelerinizi paylaştığınız için teşekkür ederim!</p>
+    <p>Bir insanı tanımak için farklı olaylara ve güvenilir kaynaklara birlikte bakmak gerekir.</p>
+    <h2>OKU!</h2>
+    <p>Araştır, düşün, kaynağını kontrol et.</p>
+  </section>
+
+  <small>Bu, gerçek e-posta göndermeyen bir oyun simülasyonudur. Fotoğrafınız internete yüklenmez.</small>
+</div>
+
+<style>
+  body {
+    background: #f2e4ca;
+    color: #593b38;
+    font-family: Georgia, serif;
+    padding: 15px;
+  }
+  .sayfa {
+    max-width: 520px;
+    margin: auto;
+    background: #fff8e9;
+    padding: 24px;
+    border: 3px double #a67c52;
+    border-radius: 18px;
+  }
+  h1, h2, h3 { color: #823d56; }
+  h1, h3 { text-align: center; }
+  p, li { line-height: 1.6; }
+  button {
+    background: #823d56;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    width: 100%;
+    margin: 15px 0;
+    font-size: 16px;
+  }
+  input, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+  }
+  textarea { min-height: 100px; }
+  small { display: block; margin-top: 20px; }
+</style>
+
+<script>
+  function goster(id) {
+    ["ilk","posta","belge","son"].forEach(function(ad) {
+      document.getElementById(ad).hidden = ad !== id;
+    });
+  }
+  document.getElementById("foto").onchange = function() {
+    document.getElementById("secildi").textContent =
+      this.files.length ? "✓ Fotoğraf seçildi" : "";
+  };
+  function gonder() {
+    if (!document.getElementById("foto").files.length) {
+      alert("Önce posterin fotoğrafını seçin.");
+      return;
+    }
+    goster("posta");
+  }
+  function ac() { goster("belge"); }
+  function bitir() {
+    if (!document.getElementById("cevap").value.trim()) {
+      alert("Önce cevabınızı yazın.");
+      return;
+    }
+    goster("son");
+  }
+</script>
+
+<script>
+  window.gonder = function () {
+    if (!document.getElementById("foto").files.length) {
+      alert("Önce posterin fotoğrafını seçin.");
+      return;
+    }
+
+    document.querySelector("#belge h2").textContent =
+      "💌 Meryem'den Mesaj Var!";
+
+    document.querySelector("#belge p").textContent =
+      "Harika bir iş çıkardınız, sevgili araştırma ekibim! Altı dosyayı başarıyla tamamladınız. Sizinle gurur duyuyorum!";
+
+    document.querySelector("#belge h3").textContent =
+      "Size son bir sorum var:";
+
+    goster("belge");
+  };
+
+  window.bitir = function () {
+    var cevap = document.getElementById("cevap").value.trim();
+
+    if (!cevap) {
+      alert("Önce cevabınızı yazın.");
+      return;
+    }
+
+    document.getElementById("son").innerHTML = `
+      <h2>💌 Meryem'den Son Mesaj</h2>
+      <div id="ses-alani"></div>
+    `;
+
+    goster("son");
+  };
+</script>
+<script>
+  const meryemBelgeResmi = "https://i.ibb.co/LX1Q9Lny/file-000000008a7481f4b6729e04f06ee841.png";
+
+  if (meryemBelgeResmi) {
+    const belge = document.getElementById("belge");
+    const resim = document.createElement("img");
+
+    resim.src = meryemBelgeResmi;
+    resim.alt = "Meryem'in resimli araştırma belgesi";
+    resim.style.width = "100%";
+    resim.style.borderRadius = "12px";
+
+    resim.onload = function () {
+      belge.querySelectorAll("h2, h3, p, ol").forEach(function (alan) {
+        alan.hidden = true;
+      });
+      belge.insertBefore(resim, belge.firstChild);
+    };
+  }
+  const meryemVedaSes = new Audio();
+  meryemVedaSes.controls = true;
+  meryemVedaSes.id = "meryem-veda";
+  document.addEventListener("click", () => document.getElementById("ses-alani")?.appendChild(meryemVedaSes));
+meryemVedaSes.src = "https://raw.githubusercontent.com/semaserdar16091982-max/meryem-ses/main/Meryem_Veda_Kucultulmus-1.mp3";
+</script>
+
